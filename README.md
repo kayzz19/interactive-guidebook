@@ -13,6 +13,10 @@ npm run dev
 
 Для проверок и сборки используются команды `npm run lint`, `npm run typecheck` и `npm run build`. После сборки `npm run preview` запускает локальный предпросмотр каталога `dist/`.
 
+## Публикация
+
+Путеводитель публикуется на GitHub Pages при обновлении ветки `main`. Workflow берёт базовый путь из настроек Pages и собирает сайт вместе с CSV и фотографиями. [Открыть путеводитель](https://kayzz19.github.io/interactive-guidebook/) · [Статус публикации](https://github.com/kayzz19/interactive-guidebook/actions/workflows/pages.yml)
+
 ## Архитектура
 
 | Путь | Назначение |
