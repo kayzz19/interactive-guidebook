@@ -107,7 +107,7 @@ export function RegionSection({ data, region, onSelect }: RegionSectionProps) {
             </div>
           </div>
         </>
-      ) : <p>Материалы о регионах готовятся.</p>}
+      ) : <p>Не удалось загрузить список регионов.</p>}
 
       {region && (
         <article className="region-details" id="region-details" tabIndex={-1} aria-labelledby="region-title">
@@ -125,41 +125,30 @@ export function RegionSection({ data, region, onSelect }: RegionSectionProps) {
           <div className="topic-grid" key={region.id}>
             <details>
               <summary>География и климат</summary>
-              <p>{region.geography ?? 'Описание географии готовится.'}</p>
+              <p>{region.geography ?? 'Описание географии недоступно.'}</p>
               {region.climate && <p>{region.climate}</p>}
             </details>
             <details>
               <summary>Природа и природные ресурсы</summary>
-              <p>{region.resources ?? 'Материалы готовятся.'}</p>
+              <p>{region.resources ?? 'Сведения о природе и ресурсах недоступны.'}</p>
             </details>
             <details>
               <summary>Экономика, промышленность и транспорт</summary>
-              <p>{region.economy ?? 'Материалы готовятся.'}</p>
+              <p>{region.economy ?? 'Сведения об экономике недоступны.'}</p>
             </details>
             <details>
               <summary>Население и коренные народы</summary>
-              <p>{region.population ?? 'Материалы готовятся.'}</p>
+              <p>{region.population ?? 'Сведения о населении недоступны.'}</p>
               {region.populationDate && <p className="muted">Дата данных — {region.populationDate}</p>}
-              {facts.length > 0 && (
-                <dl>
-                  {facts.map((fact) => (
-                    <div className="fact" key={fact.id}>
-                      <dt>{fact.label}</dt>
-                      <dd>{fact.value}{fact.unit && ` ${fact.unit}`}{fact.asOf && ` · ${fact.asOf}`}</dd>
-                      <dd><SourceLinks ids={fact.sourceIds} sources={data.sources} /></dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
             </details>
             <details>
               <summary>Культура, традиции и религия</summary>
-              <p>{region.culture ?? 'Материалы о культуре готовятся.'}</p>
+              <p>{region.culture ?? 'Сведения о культуре недоступны.'}</p>
               {region.religion && <p>{region.religion}</p>}
             </details>
             <details>
               <summary>История освоения Севера</summary>
-              <p>{region.history ?? 'Материалы готовятся.'}</p>
+              <p>{region.history ?? 'Сведения об истории недоступны.'}</p>
             </details>
             <details>
               <summary>Выдающиеся жители и исследователи</summary>
@@ -171,12 +160,26 @@ export function RegionSection({ data, region, onSelect }: RegionSectionProps) {
                   {person.regionalConnection && <p>{person.regionalConnection}</p>}
                   <SourceLinks ids={person.sourceIds} sources={data.sources} />
                 </div>
-              )) : <p>Биографии готовятся.</p>}
+              )) : <p>Биографии недоступны.</p>}
             </details>
             <details>
               <summary>Значение региона для России</summary>
-              <p>{region.significance ?? 'Материалы готовятся.'}</p>
+              <p>{region.significance ?? 'Сведения о значении региона для России недоступны.'}</p>
             </details>
+            {facts.length > 0 && (
+              <details>
+                <summary>Факты и даты</summary>
+                <dl>
+                  {facts.map((fact) => (
+                    <div className="fact" key={fact.id}>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}{fact.unit && ` ${fact.unit}`}{fact.asOf && ` · ${fact.asOf}`}</dd>
+                      <dd><SourceLinks ids={fact.sourceIds} sources={data.sources} /></dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            )}
           </div>
           <SourceLinks ids={region.sourceIds} sources={data.sources} />
         </article>

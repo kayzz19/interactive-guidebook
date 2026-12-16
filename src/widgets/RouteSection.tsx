@@ -31,7 +31,7 @@ export function RouteSection({ region, data, linkedStop, onSelectRegion }: Route
         <Journey key={route.id} route={route} data={data} linkedStopId={linkedStop?.id} />
       ) : (
         <div className="empty-panel">
-          <p>Маршрут по выбранному региону готовится.</p>
+          <p>Для выбранной территории нет доступных маршрутов.</p>
           {fallback && (
             <button type="button" className="action" onClick={() => {
               document.getElementById('route')?.focus({ preventScroll: true })
@@ -176,7 +176,7 @@ function Journey({ route, data, linkedStopId }: { route: Route; data: GuideData;
             </ol>
           </div>
         </>
-      ) : <p>Остановки пока не добавлены.</p>}
+      ) : <p>Для этого маршрута нет доступных остановок.</p>}
       <SourceLinks ids={route.sourceIds} sources={data.sources} />
     </div>
   )
@@ -194,7 +194,7 @@ function StopDetails({ stop, data }: { stop: Stop; data: GuideData }) {
           {stop.category && `${stop.category} · `}
           {stop.latitude.toFixed(5)}°, {stop.longitude.toFixed(5)}°
         </p>
-        {photo ? <GuidePhoto key={photo.id} media={photo} alt={stop.imageAlt} /> : <p className="photo-fallback">Фотография пока не добавлена.</p>}
+        {photo ? <GuidePhoto key={photo.id} media={photo} alt={stop.imageAlt} /> : <p className="photo-fallback">Фотография недоступна.</p>}
         {description && <p>{description}</p>}
         {(stop.regionalSignificance || stop.nationalSignificance || stop.transitionFromPrevious) && (
           <dl className="stop-context">

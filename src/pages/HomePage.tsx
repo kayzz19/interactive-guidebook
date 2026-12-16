@@ -141,7 +141,7 @@ export function HomePage() {
                   ))}
                 </ul>
               </details>
-            ) : showEmptyState && <p>Публикации и сведения об авторах фотографий появятся вместе с материалами.</p>}
+            ) : showEmptyState && <p>Список публикаций недоступен.</p>}
             {!!data?.media.length && (
               <details className="media-sources" id="photo-sources">
                 <summary>Авторство фотографий</summary>

@@ -1,2 +1,10 @@
 id,regionId,label,value,unit,asOf,sourceIds
 murmansk-pop-2025,murmansk,Численность населения,"651,4",тыс. человек,1 января 2025 года,regional-stat
+karelia-petroglyphs-inscription,north-karelia,Включение петроглифов Онежского озера и Белого моря в Список ЮНЕСКО,2021,,,karelia-unesco
+arkhangelsk-founded,arkhangelsk,Год основания Архангельска,1584,,,ark-city-atlas
+pustozersk-founded,nenets,Год основания Пустозерска,1499,,,pustozersk-history
+komi-forest-inscription,north-komi,Включение Девственных лесов Коми в Список ЮНЕСКО,1995,,,komi-unesco
+obdorsk-founded,yamal,Год основания Обдорска (ныне Салехард),1595,,,yamal-strategy
+putorana-inscription,taymyr,Включение плато Путорана в Список ЮНЕСКО,2010,,,taymyr-unesco
+lena-reserve-founded,arctic-yakutia,Год создания Усть-Ленского заповедника,1985,,,lena-reserve
+wrangel-inscription,chukotka,Включение природного комплекса острова Врангеля в Список ЮНЕСКО,2004,,,wrangel-unesco
